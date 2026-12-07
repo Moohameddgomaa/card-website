@@ -1,0 +1,170 @@
+/*
+  VOICE   calm, premium, personal
+  IDEA    a metal business card held in the hand
+  PICTURE portrait with a silver ring, silver logo above
+  COLOUR  true black ground, silver accents, white text
+  TYPE    DM Sans, same as themgtechnology.com
+*/
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --panel: #0f1012;
+  --line: #24262b;
+  --ink: #ffffff;
+  --muted: #b4b9c1;
+  --silver: #d5d8dd;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 40px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* brand + identity */
+.brand { display: flex; justify-content: center; }
+.brand img { width: 64px; height: auto; display: block; }
+
+.who { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 3px;
+  background: linear-gradient(135deg, #f4f5f7, #8e949c 45%, #f7f8fa 70%, #9aa0a8);
+  margin-bottom: 16px;
+}
+.who h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.role { margin: 8px 0 0; font-size: 16px; font-weight: 500; color: var(--silver); }
+.org { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
+
+/* primary action */
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f6f7f9, #c9cdd3);
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s ease, filter .15s ease;
+}
+.save:hover { filter: brightness(1.06); }
+.save:active { transform: scale(.98); }
+.save .st { width: 20px; height: 20px; stroke: #000; }
+
+/* contact rows */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.rows li + li { border-top: 1px solid var(--line); }
+.rows a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rows a:hover { background: #16171a; }
+.ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #3a3d43;
+  display: grid;
+  place-items: center;
+}
+.ico .st { width: 18px; height: 18px; }
+.txt { flex: 1; display: flex; flex-direction: column; }
+.lbl { font-size: 13px; color: var(--muted); }
+.val { font-size: 15px; font-weight: 500; overflow-wrap: break-word; }
+.go { flex: none; width: 18px; height: 18px; stroke: #6d727a; }
+
+.st {
+  fill: none;
+  stroke: var(--silver);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* social */
+.social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.social a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  color: var(--silver);
+  transition: border-color .15s ease, color .15s ease;
+}
+.social a:hover { border-color: #5a5f66; color: #fff; }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+
+.foot { text-align: center; font-size: 13px; color: #8a9098; }
+
+a:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
